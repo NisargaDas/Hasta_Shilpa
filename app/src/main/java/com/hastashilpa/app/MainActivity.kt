@@ -8,17 +8,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.material.icons.filled.Inventory
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,13 +28,25 @@ import com.example.hasta_shilpa.navigation.Screen
 import com.example.hasta_shilpa.ui.AuthViewModel
 import com.example.hasta_shilpa.ui.DesignViewModel
 import com.example.hasta_shilpa.ui.MarketplaceViewModel
+import com.example.hasta_shilpa.ui.BlueprintViewModel
 import com.example.hasta_shilpa.ui.screens.*
 import com.example.hasta_shilpa.model.UiState
 import com.hastashilpa.app.ui.theme.Hasta_ShilpaTheme
+import com.google.firebase.Firebase
+import com.google.firebase.appcheck.appCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.initialize
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        // Initialize Firebase and App Check (Required because enforcement is ON in your console)
+        Firebase.initialize(context = this)
+        Firebase.appCheck.installAppCheckProviderFactory(
+            DebugAppCheckProviderFactory.getInstance()
+        )
+
         enableEdgeToEdge()
         setContent {
             Hasta_ShilpaTheme {
@@ -63,6 +66,7 @@ fun MainScreen() {
     val authViewModel: AuthViewModel = viewModel()
     val marketplaceViewModel: MarketplaceViewModel = viewModel()
     val designViewModel: DesignViewModel = viewModel()
+    val blueprintViewModel: BlueprintViewModel = viewModel()
     
     val isUserLoggedIn by authViewModel.isUserLoggedIn.collectAsState()
     val operationStatus by marketplaceViewModel.operationStatus.collectAsState()
@@ -80,8 +84,8 @@ fun MainScreen() {
     val bottomBarScreens = listOf(
         Screen.Home,
         Screen.AIDesignGenerator,
+        Screen.Blueprint,
         Screen.Marketplace,
-        Screen.Materials,
         Screen.Profile
     )
 
@@ -104,8 +108,8 @@ fun MainScreen() {
                                     imageVector = when (screen) {
                                         Screen.Home -> Icons.Default.Home
                                         Screen.AIDesignGenerator -> Icons.Default.AutoAwesome
+                                        Screen.Blueprint -> Icons.Default.Architecture
                                         Screen.Marketplace -> Icons.Default.Storefront
-                                        Screen.Materials -> Icons.Default.Inventory
                                         Screen.Profile -> Icons.Default.Person
                                         else -> Icons.Default.Home
                                     },
@@ -117,8 +121,8 @@ fun MainScreen() {
                                 val label = when(screen) {
                                     Screen.Home -> "Home"
                                     Screen.AIDesignGenerator -> "Design"
+                                    Screen.Blueprint -> "Blueprint"
                                     Screen.Marketplace -> "Market"
-                                    Screen.Materials -> "Inventory"
                                     Screen.Profile -> "Profile"
                                     else -> "Menu"
                                 }
@@ -200,7 +204,8 @@ fun MainScreen() {
                     onNavigateToMaterials = { navController.navigate(Screen.Materials.route) },
                     onNavigateToAI = { navController.navigate(Screen.AIDesignGenerator.route) },
                     onNavigateToMarketplace = { navController.navigate(Screen.Marketplace.route) },
-                    onNavigateToAddProduct = { navController.navigate(Screen.AddProduct.route) }
+                    onNavigateToAddProduct = { navController.navigate(Screen.AddProduct.route) },
+                    onNavigateToBlueprint = { navController.navigate(Screen.Blueprint.route) }
                 )
             }
             
@@ -239,6 +244,10 @@ fun MainScreen() {
             
             composable(Screen.AIDesignGenerator.route) { 
                 DesignScreen(viewModel = designViewModel) 
+            }
+
+            composable(Screen.Blueprint.route) {
+                BlueprintScreen(viewModel = blueprintViewModel)
             }
             
             composable(Screen.Materials.route) {

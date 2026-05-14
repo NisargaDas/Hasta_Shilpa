@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
+    kotlin("plugin.serialization") version "2.1.0"
 }
 
 android {
@@ -18,7 +19,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
-        // Load keys from local.properties
         val geminiApiKey = (project.findProperty("GOOGLE_GENAI_API_KEY") as String?) ?: ""
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
         
@@ -66,16 +66,25 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
-    // Use a newer Firebase BOM version
+    // Firebase - Using latest BOM for Vertex AI stability
     implementation(platform("com.google.firebase:firebase-bom:33.9.0"))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.vertexai)
     implementation("com.google.firebase:firebase-storage-ktx")
-    implementation("com.google.firebase:firebase-appcheck-debug") // Added for easier development
+    implementation("com.google.firebase:firebase-appcheck-debug")
+
+    // Ktor - Explicitly adding plugins to resolve NoClassDefFoundError
+    val ktorVersion = "2.3.12"
+    implementation("io.ktor:ktor-client-core:$ktorVersion")
+    implementation("io.ktor:ktor-client-android:$ktorVersion")
+    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+    implementation("io.ktor:ktor-client-logging:$ktorVersion")
+    implementation("io.ktor:ktor-client-auth:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     implementation(libs.coil.compose)
-
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging)

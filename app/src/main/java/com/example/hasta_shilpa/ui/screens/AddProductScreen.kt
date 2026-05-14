@@ -56,7 +56,7 @@ fun AddProductScreen(
     var isSaving by remember { mutableStateOf(false) }
 
     val aiDescription by viewModel.aiDescription.collectAsState(initial = "")
-    val context = LocalContext.current
+    LocalContext.current
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()

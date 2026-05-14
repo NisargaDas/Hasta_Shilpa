@@ -13,4 +13,5 @@ sealed class Screen(val route: String) {
     object AIDesignGenerator : Screen("ai_design")
     object Materials : Screen("materials")
     object Profile : Screen("profile")
+    object Blueprint : Screen("blueprint")
 }

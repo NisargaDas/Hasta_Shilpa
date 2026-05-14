@@ -36,7 +36,8 @@ fun HomeScreen(
     onNavigateToMaterials: () -> Unit,
     onNavigateToAI: () -> Unit,
     onNavigateToMarketplace: () -> Unit,
-    onNavigateToAddProduct: () -> Unit = {}
+    onNavigateToAddProduct: () -> Unit = {},
+    onNavigateToBlueprint: () -> Unit = {}
 ) {
     val userProfile by authViewModel.userProfile.collectAsState()
     val name = userProfile?.name ?: "User"
@@ -147,11 +148,11 @@ fun HomeScreen(
                     onClick = onNavigateToAI
                 )
                 QuickActionCard(
-                    title = "Add Product",
-                    icon = Icons.Default.Add,
+                    title = "Blueprint",
+                    icon = Icons.Default.Architecture,
                     iconColor = Color(0xFF3E2723),
                     modifier = Modifier.weight(1f),
-                    onClick = onNavigateToAddProduct
+                    onClick = onNavigateToBlueprint
                 )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
