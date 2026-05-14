@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "400349183486",
+    "project_id": "hasta-shilpa-870cd",
+    "storage_bucket": "hasta-shilpa-870cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:400349183486:android:affdf42885920ddd7914af",
+        "android_client_info": {
+          "package_name": "com.hastashilpa.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "400349183486-80f6qfticrq1f7l5pg3flrpb4n7tvsad.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hastashilpa.app",
+            "certificate_hash": "c64a6163b5cc4daba647e31f93be440bbeecc3fe"
+          }
+        },
+        {
+          "client_id": "400349183486-gokueju273bbdhgb2c27dbi4ug1k0ni6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAA7vLsw5gRysR8ZSXS665yn4bmnh83Lys"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "400349183486-gokueju273bbdhgb2c27dbi4ug1k0ni6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
